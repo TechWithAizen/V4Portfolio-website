@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projects Showcase</title>
+
+  <!-- TailwindCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style2.css" />
+</head>
+<body class="text-white bg-black relative">
+
+  <!--Loader-->
+<div id="loader" class="fixed inset-0 flex flex-col items-center justify-center bg-black z-[1000]">
+  <div id="loader-text" class="text-cyan-400 font-bold text-2xl mb-6 glow">
+    Loading... 0%
+  </div>
+  <div class="w-64 h-3 bg-gray-800 rounded-full overflow-hidden">
+    <div id="loader-bar" class="h-full w-0 bg-gradient-to-r from-cyan-400 to-purple-500 transition-all duration-300"></div>
+  </div>
+</div>
+
+  <!--UI-->
+  <div id="main-ui" class="hidden">
+  <!-- Background Canvas -->
+  <canvas id="bg" class="fixed inset-0 z-0"></canvas>
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 left-0 w-full z-50 bg-black/80 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="Portfolio.html" class="title-font text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">
+        AIZEN PROJECTS
+      </a>
+      <div class="flex space-x-8">
+        <a href="Portfolio.html" class="nav-btn small-btn">Back to Portfolio</a>
+    </div>
+  </nav>
+
+  <!-- Projects Section -->
+  <section id="projects" class="pt-32 pb-20 relative z-10">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center title-font">
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">My</span>
+        <span class="text-white"> Projects</span>
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Project 1 -->
+        <div class="card p-6 rounded-xl bg-black/60 backdrop-blur">
+          <h3 class="text-xl font-bold mb-2 text-cyan-300">Simple Calculator</h3>
+          <p class="text-gray-400 mb-4">A phone calculator with simple math operations using html.</p>
+          <button data-img="file2.jpg,file1.jpg" 
+                  class="view-project border border-cyan-400 text-cyan-400 px-4 py-2 rounded-lg hover:bg-cyan-400/10 transition">View Project</button>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="card p-6 rounded-xl bg-black/60 backdrop-blur">
+          <h3 class="text-xl font-bold mb-2 text-purple-300">HTML Currency Converter with live api</h3>
+          <p class="text-gray-400 mb-4">This project can convert your currency in other country currency.</p>
+          <button data-img="file3.jpg,file4.jpg" 
+                  class="view-project border border-purple-400 text-purple-400 px-4 py-2 rounded-lg hover:bg-purple-400/10 transition">View Project</button>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="card p-6 rounded-xl bg-black/60 backdrop-blur">
+          <h3 class="text-xl font-bold mb-2 text-pink-300">Login ui</h3>
+          <p class="text-gray-400 mb-4">This project is full ui login.</p>
+          <button data-img="file5.jpg,file6.jpg" 
+                  class="view-project border border-pink-400 text-pink-400 px-4 py-2 rounded-lg hover:bg-pink-400/10 transition">View Project</button>
+        </div>
+
+        <!-- Project 4 (MULTIPLE IMAGES) -->
+        <div class="card p-6 rounded-xl bg-black/60 backdrop-blur">
+          <h3 class="text-xl font-bold mb-2 text-green-300">Ongoing Projects</h3>
+          <p class="text-gray-400 mb-4">Soon.....</p>
+          <button data-img="#"
+        class="view-project border border-green-400 text-green-400 px-4 py-2 rounded-lg hover:bg-green-400/10 transition">
+          View Project
+        </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div id="modal" class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 hidden">
+    <div id="modal-content" class="relative bg-black/90 p-4 rounded-xl inline-block transform scale-90 opacity-0 transition duration-300 shadow-[0_0_30px_rgba(0,255,255,0.5)]">
+      <button id="close-modal" class="absolute top-2 right-2 text-white text-2xl">&times;</button>
+      <img id="modal-image" src="" alt="Project Preview" class="rounded-lg max-h-[70vh] max-w-[90vw] object-contain">
+
+      <!-- Navigation Arrows -->
+      <button id="prev-img" class="absolute left-2 top-1/2 -translate-y-1/2 text-3xl text-cyan-300 hover:text-white">&#10094;</button>
+      <button id="next-img" class="absolute right-2 top-1/2 -translate-y-1/2 text-3xl text-cyan-300 hover:text-white">&#10095;</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="script2.js"></script>
+  <script>
+</script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+/* ===== General Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: black;
+  overflow-x: hidden;
+  color: white;
+}
+
+/* ===== Navbar ===== */
+nav {
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ===== Loader ===== */
+#loader {
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+#loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+#loader-text.fade-out,
+#loader-bar.fade-out {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+/* UI fades in */
+#main-ui {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+#main-ui.visible {
+  opacity: 1;
+}
+
+/* Small button variant */
+.small-btn {
+  padding: 0.25rem 0.75rem; /* tighter */
+  font-size: 0.75rem;      /* smaller text */
+  border-radius: 0.3rem;   /* less rounded */
+}
+
+/* Always glowing on mobile */
+@media (max-width: 768px) {
+  .nav-btn,
+  .card {
+    background-color: rgba(0, 240, 255, 0.1);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.6),
+                0 0 25px rgba(123, 45, 255, 0.6);
+    transform: translateY(-4px) scale(1.01);
+  }
+}
+
+
+/* ===== Card Styling ===== */
+.card {
+  background: rgba(20, 20, 25, 0.95); /* stronger glass effect */
+  backdrop-filter: none(6px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  animation: fadeInUp 1s ease both;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(0, 240, 255, 0.4);
+}
+
+/* ===== Modal ===== */
+#modal {
+  backdrop-filter: blur(8px);
+}
+
+#modal-content {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(15, 15, 20, 0.95);
+}
+
+#close-modal {
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+#close-modal:hover {
+  background: #dc2626; /* red hover */
+}
+
+/* Prev/Next buttons inside modal */
+#prev-img,
+#next-img {
+  transition: background 0.3s ease;
+}
+
+#prev-img:hover,
+#next-img:hover {
+  background: rgba(0, 255, 255, 0.3);
+}
+
+/* ===== Animations ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Glow text effect */
+.glow {
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.8),
+               0 0 15px rgba(0, 200, 255, 0.6);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .card {
+    padding: 1rem;
+  }
+}
+
+/* ================================
+           PC Navigation
+===================================*/
+
+.nav-btn {
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  background-image: linear-gradient(to right, #00f0ff, #7b2dff);
+  border: 2px solid transparent;
+  border-image: linear-gradient(to right, #00f0ff, #7b2dff) 1;
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  background-color: rgba(0, 240, 255, 0.1);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.6), 0 0 25px rgba(123, 45, 255, 0.6);
+}

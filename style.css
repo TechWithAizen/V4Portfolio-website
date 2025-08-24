@@ -1,0 +1,213 @@
+/* ================================
+          Root Variables
+=================================== */
+:root {
+  --primary: #00f0ff;
+  --secondary: #7b2dff;
+}
+
+/* ================================
+        Base & Typography
+=================================== */
+html {
+  scroll-behavior: smooth; /* smooth anchor for scrolling */
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: #0a0a0a;
+  color: #f5f5f5;
+  overflow-x: hidden;
+}
+
+.title-font {
+  font-family: 'Orbitron', sans-serif;
+}
+
+section {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+/* =================================================
+      Auto responsive grid for portfolio cards
+==================================================== */
+.auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+/* =======================================
+   Tailwind Overrides
+   (Force transparency for starfield bg)
+========================================== */
+.bg-black,
+.bg-gradient-to-b,
+.bg-gradient-to-t,
+.bg-gray-900 {
+  background: transparent !important;
+}
+
+/* ================================
+        Effects & Animations
+=================================== */
+.glow {
+  text-shadow: 0 0 10px var(--primary);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================================
+          Card Component
+=================================== */
+.card {
+  background: rgba(15, 15, 20, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  animation: fadeInUp 1s ease both; 
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(0, 240, 255, 0.4);
+}
+
+/* ================================
+          Progress Bar
+=================================== */
+.progress {
+  height: 8px;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: #1f2937;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  border-radius: 9999px;
+  transition: width 0.4s ease-in-out; /* smoother & faster */
+}
+
+/* ================================
+        Loader & UI fade
+=================================== */
+#loader { transition: opacity 0.8s ease, visibility 0.8s ease; }
+#loader.hidden { opacity: 0; visibility: hidden; }
+#loader-text.fade-out, #loader-bar.fade-out { opacity: 0; transition: opacity 1s ease; }
+#main-ui { opacity: 0; transition: opacity 0.8s ease; }
+#main-ui.visible { opacity: 1; }
+
+/* ================================
+          Glowing Circle
+=================================== */
+.glowing-circle {
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--primary) 10%, transparent 70%);
+  animation: pulseGlow 3s infinite;
+  box-shadow:
+    0 0 15px var(--primary),
+    0 0 30px var(--secondary),
+    0 0 45px var(--primary);
+  z-index: 0;
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow:
+      0 0 10px var(--primary),
+      0 0 20px var(--secondary),
+      0 0 35px var(--primary);
+  }
+  50% {
+    box-shadow:
+      0 0 20px var(--secondary),
+      0 0 35px var(--primary),
+      0 0 50px var(--secondary);
+  }
+  100% {
+    box-shadow:
+      0 0 10px var(--primary),
+      0 0 20px var(--secondary),
+      0 0 35px var(--primary);
+  }
+}
+
+/* PC Nav buttons */
+.nav-btn {
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  background-image: linear-gradient(to right, #00f0ff, #7b2dff);
+  border: 2px solid transparent;
+  border-image: linear-gradient(to right, #00f0ff, #7b2dff) 1;
+  transition: all 0.3s ease;
+}
+.nav-btn:hover {
+  background-color: rgba(0, 240, 255, 0.1);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.6), 0 0 25px rgba(123, 45, 255, 0.6);
+}
+
+/* ================================
+        Mobile Navigation and Pc
+===================================*/
+#mobile-menu {
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+  overflow: hidden;
+}
+#mobile-menu.open {
+  display: flex !important;
+}
+
+
+/* ================================
+            Typing Block
+=================================== */
+.typing-block {
+  display: inline-block;
+  width: 650px;
+  max-width: 100%;
+  min-height: 4.5em;
+  line-height: 1.2;
+  position: relative;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.typing-block::after {
+  content: "|";
+  color: var(--primary);
+  font-weight: 700;
+  margin-left: 5px;
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+  0%, 50%   { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .typing-block {
+    width: 100%;
+    min-height: 6em;
+    font-size: 2rem;
+  }
+}

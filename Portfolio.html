@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aizen's Projects</title>
+
+  <!--TailwindCSS-->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!--Fonts-->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!--Custom CSS-->
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    #bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+      background: black;
+    }
+
+    /*Loader Fade*/
+    #loader {
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /*Fade-in UI*/
+    #main-ui {
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    #main-ui.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="text-white">
+
+  <!--Loader-->
+  <div id="loader" class="fixed inset-0 flex flex-col items-center justify-center bg-black z-[1000]">
+    <div id="loader-text" class="text-cyan-400 font-bold text-2xl mb-6 glow">
+      Loading... 0%
+    </div>
+    <div class="w-64 h-3 bg-gray-800 rounded-full overflow-hidden">
+      <div id="loader-bar" class="h-full w-0 bg-gradient-to-r from-cyan-400 to-purple-500 transition-all duration-300"></div>
+    </div>
+  </div>
+
+  <!--Main GUI-->
+  <div id="main-ui" class="hidden">
+    <!--Bg-->
+    <canvas id="bg"></canvas>      
+
+    <!--Navigation bar-->
+    <nav class="fixed w-full z-50 bg-black/80 backdrop-blur">
+      <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+        <!--Logo-->
+        <a href="#" class="title-font text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">
+          AIZEN'S PORTFOLIO
+        </a>
+
+        <!--Desktop Navigation-->
+        <div class="hidden md:flex space-x-8">
+          <a href="#home" class="nav-btn">Home</a>
+          <a href="#about" class="nav-btn">About</a>
+          <a href="#skills" class="nav-btn">Skills</a>
+          <a href="#contact" class="nav-btn">Contact</a>
+          <a href="project showcase.html" class="nav-btn">Projects Showcase</a>
+        </div>
+
+        <!--Mobile Hamburger/Button-->
+        <button id="menu-btn" class="md:hidden flex flex-col space-y-1 focus:outline-none">
+          <span class="block w-6 h-0.5 bg-white"></span>
+          <span class="block w-6 h-0.5 bg-white"></span>
+          <span class="block w-6 h-0.5 bg-white"></span>
+        </button>
+      </div>
+
+      <!--Mobile Menu/Navigation-->
+      <div id="mobile-menu" class="hidden md:hidden bg-black/90 flex flex-col space-y-4 px-6 py-4">
+        <a href="#home" class="nav-link text-gray-300 hover:text-white">Home</a>
+        <a href="#about" class="nav-link text-gray-300 hover:text-white">About</a>
+        <a href="#skills" class="nav-link text-gray-300 hover:text-white">Skills</a>
+        <a href="#contact" class="nav-link text-gray-300 hover:text-white">Contact</a>
+        <a href="project showcase.html" class="nav-link text-gray-300 hover:text-white">Projects Showcase</a>
+      </div>
+    </nav>
+
+    <!--Me!!!-->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20">
+      <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <h1 class="text-5xl md:text-6xl font-bold title-font leading-tight mb-6">
+            <span id="typing-text" class="typing-block text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 glow"></span>
+          </h1>
+          <p class="text-gray-400 mb-8 max-w-lg">
+            Constructing creative digital experiences using state-of-the-art tools and original answers to problems of the future.
+          </p>
+          <a href="#contact" class="border border-cyan-400 text-cyan-400 px-6 py-3 rounded-lg font-medium hover:bg-cyan-400/10 transition">
+            Contact Me
+          </a>
+        </div>
+
+        <div class="flex justify-center">
+          <div class="relative w-64 h-64 md:w-80 md:h-80">
+            <!--Glowing Circle-->
+            <div class="absolute inset-0 rounded-full glowing-circle"></div>
+            <!--Photo of me-->
+            <div class="relative w-full h-full rounded-full overflow-hidden border-2 border-cyan-400 z-10">
+              <img src="for portfolio.jpg" alt="Developer picture" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+      <!--About Me-->
+  <section id="about" class="py-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center title-font">
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">About</span>
+        <span class="text-white"> Me</span>
+      </h2>
+      <div class="flex flex-col md:flex-row items-center gap-12">
+        <div class="md:w-1/2">
+          <div class="card p-8 rounded-xl">
+            <h3 class="text-2xl font-bold mb-4 text-cyan-300">My Journey</h3>
+            <p class="text-gray-300 mb-6">
+              Hello, I'm Steven Gastanes, but you may call me Aizen that's my name on virtual world. I love learning how to code and creating easy projects like the ones in my Finished Projects.
+            </p>
+            <p class="text-gray-300 mb-6">
+              I approach every project I work on with creativity and technical accuracy thanks to my background in Python development and contemporary web technologies. I enjoy coming up with stylish, effective answers to challenging issues.
+            </p>
+            <div class="flex items-center space-x-4">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center">
+                <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+              </div>
+              <span class="text-gray-300">Always picking up new skills and adjusting to new technologies</span>
+            </div>
+          </div>
+        </div>
+        <div class="md:w-1/2">
+          <div class="auto-grid">
+            <div class="card p-6 rounded-xl">
+              <div class="text-cyan-300 mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+              <h4 class="text-xl font-bold mb-2">Experience</h4>
+              <p class="text-gray-400">Newbie using C#, JavaScript and Html.</p>
+            </div>
+            <div class="card p-6 rounded-xl">
+              <div class="text-purple-400 mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                </svg>
+              </div>
+              <h4 class="text-xl font-bold mb-2">Projects</h4>
+              <p class="text-gray-400">3 finished projects Simple Calculator, Currency Converter with live api, Fully functional ui login.</p>
+            </div>
+            <div class="card p-6 rounded-xl">
+              <div class="text-green-400 mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                </svg>
+              </div>
+              <h4 class="text-xl font-bold mb-2">Approach</h4>
+              <p class="text-gray-400">Clean code is my main focus of agile development.</p>
+            </div>
+            <div class="card p-6 rounded-xl">
+              <div class="text-pink-400 mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2zM9 9h6v6H9V9z"></path>
+                </svg>
+              </div>
+              <h4 class="text-xl font-bold mb-2">Tech Stack</h4>
+              <p class="text-gray-400">Modern frameworks and tools for optimal outcomes</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+      <!--My Skills-->
+  <section id="skills" class="py-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center title-font">
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">My</span>
+        <span class="text-white"> Skills</span>
+      </h2>
+
+      <div class="auto-grid">
+                    <!--Javascript Skill-->
+                    <div class="card p-8 rounded-xl relative overflow-hidden">
+                        <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-yellow-400 opacity-10"></div>
+                        <div class="flex items-center mb-6">
+                            <div class="mr-6 p-3 rounded-lg bg-gradient-to-br from-yellow-400 to-blue-600">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png" 
+                                    alt="JavaScript logo with glowing effect" 
+                                    class="w-12 h-12" />
+                            </div>
+                            <h3 class="text-2xl font-bold">JavaScript Development</h3>
+                        </div>
+                        <p class="text-gray-300 mb-6">
+                            Strong JavaScript programming skills with knowledge of modern frameworks and libraries. 
+        Experienced in creating dynamic front-end applications, interactive UI components, 
+        and back-end services using Node.js.
+                        </p>
+                        <div class="mb-6">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Semi Newbie Level</span>
+                                <span>28%</span>
+                            </div>
+                              <div class="w-full bg-gray-800 rounded-full h-2">
+                                  <div class="progress-bar bg-gradient-to-r from-yellow-400 to-blue-600 h-2 rounded-full" data-width="28%"></div>
+                              </div>
+                        </div>
+                        <div>
+                            <span class="inline-block text-sm font-medium mb-2">Technologies:</span>
+                            <div class="flex flex-wrap gap-2">
+                            </div>
+                        </div>
+                    </div>
+            
+            <!--Web Dev Skill-->
+            <div class="card p-8 rounded-xl relative overflow-hidden">
+                <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-cyan-900 opacity-10"></div>
+                <div class="flex items-center mb-6">
+                    <div class="mr-6 p-3 rounded-lg bg-gradient-to-br from-orange-500 to-blue-400">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1b641801-6b91-4f5b-85d3-7b61aecf4c2f.png" alt="HTML5 logo with futuristic glowing effect" class="w-12 h-12" />
+                    </div>
+                    <h3 class="text-2xl font-bold">Html Development</h3>
+                </div>
+                <p class="text-gray-300 mb-6">
+                    Creating stunning, interactive, and responsive websites using JavaScript and modern HTML. committed to producing smooth user experiences and captivating user interfaces.
+                <div class="mb-6">
+                    <div class="flex justify-between text-sm mb-2">
+                        <span>Semi Newbie Level</span>
+                        <span>45%</span>
+                    </div>
+                            <div class="w-full bg-gray-800 rounded-full h-2">
+                              <div class="progress-bar bg-gradient-to-r from-orange-500 to-blue-400 h-2 rounded-full" data-width="45%"></div>
+                            </div>
+                          </div>
+                        <div>
+                            <span class="inline-block text-sm font-medium mb-2">Technologies:</span>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-full text-sm bg-gray-800 text-gray-300">HTML5</span>
+                            <span class="px-3 py-1 rounded-full text-sm bg-gray-800 text-gray-300">HTML</span>
+                            <span class="px-3 py-1 rounded-full text-sm bg-gray-800 text-gray-300">CSS</span>
+                            <span class="px-3 py-1 rounded-full text-sm bg-gray-800 text-gray-300">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+        </div> 
+    </div>
+</section> 
+
+            <!--Contact Section-->
+            <section id="contact" class="py-20">
+            <div class="max-w-6xl mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center title-font">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">Get</span>
+                <span class="text-white"> In Touch</span>
+                </h2>
+
+                <!--Contact Card-->
+                <div class="flex justify-center">
+                <div class="w-full md:w-2/3 lg:w-1/2">
+                    <div class="card p-8 rounded-xl h-full">
+                    <h3 class="text-2xl font-bold mb-6 text-cyan-300">Contact Information</h3>
+                    <p class="text-gray-300 mb-8">
+                        Have a project in mind or want to collaborate? Feel free to reach out in my Socials
+                    </p>
+
+                    <!--Contact Info-->
+                    <div class="space-y-6">
+                        <!--Email-->
+                        <div class="flex items-start">
+                        <div class="mr-4 mt-1 text-cyan-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-medium mb-1">Email</h4>
+                            <p class="text-gray-400">ravenplayz0@gmail.com</p>
+                        </div>
+                        </div>
+
+            <!--Phone Number-->
+            <div class="flex items-start">
+              <div class="mr-4 mt-1 text-purple-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                </svg>
+              </div>
+              <div>
+                <h4 class="text-lg font-medium mb-1">Phone</h4>
+                <p class="text-gray-400">09615812266</p>
+              </div>
+            </div>
+
+            <!--Location-->
+            <div class="flex items-start">
+              <div class="mr-4 mt-1 text-pink-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+              </div>
+              <div>
+                <h4 class="text-lg font-medium mb-1">Location</h4>
+                <p class="text-gray-400">Meycauayan, Bulacan</p>
+              </div>
+            </div>
+          </div>
+
+            <!--Social Links-->
+            <div class="mt-12">
+            <h4 class="text-lg font-medium mb-4">Socials</h4>
+            <div class="flex justify-center space-x-4">
+                <a href="https://github.com/TechWithAizen" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-cyan-500 transition duration-300">
+                <!--GitHub-->
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.167 6.839 9.49.5.09.682-.217.682-.48 0-.236-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.577.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"></path>
+                </svg>
+                </a>
+                <a href="https://www.facebook.com/twosiesamp" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-blue-500 transition duration-300">
+                <!--Fb-->
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"></path>
+                </svg>
+                </a>
+                <a href="https://www.instagram.com/only.grimmmm/?igsh=YTZvMHd1enR0ZWlt#" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-pink-500 transition duration-300">
+                <!--Ig-->
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2.162c3.206 0 3.593.012 4.86.07 1.17.058 1.99.247 2.45.52.56.33 1.01.78 1.34 1.34.27.46.46 1.28.52 2.45.058 1.267.07 1.654.07 4.86s-.012 3.593-.07 4.86c-.058 1.17-.247 1.99-.52 2.45-.33.56-.78 1.01-1.34 1.34-.46.27-1.28.46-2.45.52-1.267.058-1.654.07-4.86.07s-3.593-.012-4.86-.07c-1.17-.058-1.99-.247-2.45-.52-.56-.33-1.01-.78-1.34-1.34-.27-.46-.46-1.28-.52-2.45-.058-1.267-.07-1.654-.07-4.86s.012-3.593.07-4.86c.058-1.17.247-1.99.52-2.45.33-.56.78-1.01 1.34-1.34.46-.27 1.28-.46 2.45-.52 1.267-.058 1.654-.07 4.86-.07zm0-2.162C8.741 0 8.333.012 7.16.07 5.99.13 5.1.32 4.5.66 3.9 1 3.3 1.45 2.96 2.04 2.63 2.63 2.18 3.24 1.84 4.5 1.5 5.1 1.31 5.99 1.25 7.16 1.25 8.333 1.25 8.741 1.25 12s0 3.667.07 4.86c.058 1.17.247 1.99.52 2.45.33.56.78 1.01 1.34 1.34.46.27 1.28.46 2.45.52 1.267.058 1.654.07 4.86.07s3.593-.012 4.86-.07c1.17-.058 1.99-.247 2.45-.52.56-.33 1.01-.78 1.34-1.34.27-.46.46-1.28.52-2.45.058-1.267.07-1.654.07-4.86s-.012-3.593-.07-4.86c-.058-1.17-.247-1.99-.52-2.45-.33-.56-.78-1.01-1.34-1.34-.46-.27-1.28-.46-2.45-.52-1.267-.058-1.654-.07-4.86-.07zM12 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a4 4 0 110-8 4 4 0 010 8zm5.5-10.162a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"></path>
+                </svg>
+                </a>
+      </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+  </div>
+
+  <!--Scripts-->
+  <script src="script.js"></script>
+  <script>
+    //Particle Background
+    const canvas = document.getElementById("bg");
+    if (canvas) {
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const stars = [];
+      for (let i = 0; i < 100; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 2,
+          dx: (Math.random() - 0.5) * 0.5,
+          dy: (Math.random() - 0.5) * 0.5
+        });
+      }
+
+      function animateStars() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "white";
+        stars.forEach(star => {
+          ctx.beginPath();
+          ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+          ctx.fill();
+          star.x += star.dx;
+          star.y += star.dy;
+
+          if (star.x < 0 || star.x > canvas.width) star.dx *= -1;
+          if (star.y < 0 || star.y > canvas.height) star.dy *= -1;
+        });
+        requestAnimationFrame(animateStars);
+      }
+
+      animateStars();
+
+      window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+    }
+  </script>
+</body>
+</html>
